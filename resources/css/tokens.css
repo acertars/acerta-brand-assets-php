@@ -1,138 +1,142 @@
 /*
-  Design tokens da Aresta — extraídos do manual de identidade visual oficial
-  (docs/brand/assets/brandbook.pdf, seção "03 // Matriz Cromática").
+  Design tokens da Acerta — extraídos do Brandbook Oficial
+  (docs/brand/assets/brandbook.pdf, seções 3 "Paleta de Cores Oficial", 4 "Sistema
+  Tipográfico" e 6 "Aplicação Prática em Interfaces").
 
-  A Aresta é dark-native: o modo escuro (True Dark) é o modo padrão do sistema,
-  e o modo claro (Light System) é o alternativo — o oposto da maioria dos kits.
+  A Acerta é light-native: Branco & Gelo são as superfícies principais. O modo escuro é
+  o alternativo, ativado pela classe .dark no <html> (ver components/navbar.html).
 
-  Este arquivo é a fonte única de verdade. Cada stack tem sua própria cópia
-  (veja docs/brand/README.md) porque não há como referenciar docs/ direto de
-  dentro do projeto gerado. Se o manual mudar, atualize aqui E nas cópias.
+  Este arquivo é a fonte única de verdade. Django e Laravel recebem uma cópia pelo pacote
+  versionado (packages/), TypeScript por cópia manual — ver docs/brand/README.md.
 
-  Reformulado pelo RFC docs/specs/rfc/2026-07-25-reformulacao-visual-componentes.md:
-  raios escalonados (12/16/20px), sombras em duas camadas, escala de espaçamento
-  (--aresta-space-*), foco suave, botões retangulares e derivadas calibradas por
-  tema pra contraste WCAG AA — as 4 cores por modo do manual não mudaram.
+  Desvios do brandbook (ver docs/specs/adr/0001-kit-derivado-do-aresta.md):
+  - Texto sobre o Âmbar é Grafite, não branco: branco sobre #E88D14 dá 2,55:1 e reprova
+    WCAG AA; Grafite dá 6,55:1.
+  - Âmbar como COR DE TEXTO usa um tom escuro (#8F5300) no claro — o Âmbar puro dá 2,55:1
+    sobre branco.
+  - Estados (sucesso/erro) e tons de apoio do escuro não existem no brandbook; são
+    derivados e calibrados pra passar AA.
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
 
 :root {
-  /* Modo nativo (Dark System) */
-  --aresta-true-dark: #0D0D0D;   /* fundo geral */
-  --aresta-surface-ui: #1A1A1A;  /* módulos / cards */
-  --aresta-white: #FFFFFF;       /* wordmark / títulos */
-  --aresta-green: #00FF66;       /* Matrix Green — símbolo / ação */
+  /* ── Paleta oficial (brandbook, seção 3) ── */
+  --acerta-indigo: #3A2B71;     /* Índigo Acerta — institucional: títulos, navegação, ações secundárias */
+  --acerta-terracota: #7E4F46;  /* Terracota Transição — séries secundárias de gráfico, estados intermediários */
+  --acerta-amber: #E88D14;      /* Âmbar Acerta — ação principal (1 por bloco), badges, progresso, atenção */
+  --acerta-graphite: #1E1E1E;   /* Grafite Carvão — texto corrido; substitui o preto puro */
+  --acerta-white: #FFFFFF;      /* Branco — superfícies */
+  --acerta-ice: #F7F8FA;        /* Gelo — fundos de seção */
 
-  /* Modo alternativo (Light System) */
-  --aresta-light: #FAFAFA;         /* Pure Light — fundo opcional */
-  --aresta-surface-light: #EEEEEE; /* cards claros */
-  --aresta-ink: #0D0D0D;           /* Ink Black — texto no claro */
-  --aresta-green-deep: #00AA44;    /* Deep Green — sotaque contraste */
+  /* Degradê proprietário do símbolo (Índigo Profundo → Âmbar). Uso restrito: logo,
+     filete da navbar e painéis de destaque — nunca em botão ou texto. */
+  --acerta-gradient: linear-gradient(135deg, #3C2B74 0%, #7E4F46 55%, #F09100 100%);
 
-  /* Semânticas de estado — NÃO vêm do manual (que só define a matriz acima).
-     São derivadas pro kit ter erro/aviso acessíveis nos dois temas. */
-  --aresta-danger: #D92D20;
-  --aresta-danger-light: #F97066;
-  --aresta-amber: #CA8A04;
-  --aresta-amber-light: #FACC15;
+  /* ── Derivadas (não vêm do brandbook) ── */
+  --acerta-graphite-deep: #141414;  /* fundo do modo escuro e da tela de login */
+  --acerta-amber-text: #8F5300;     /* Âmbar como texto no claro (5,80:1 sobre Gelo) */
+  --acerta-indigo-bright: #5B47A8;  /* Índigo de botão no escuro (destaca do Grafite; branco por cima 7,21:1) */
+  --acerta-indigo-light: #A797E0;   /* Índigo como texto no escuro (6,47:1 sobre Grafite) */
+  --acerta-success: #18733A;
+  --acerta-success-light: #4ADE80;
+  --acerta-danger: #B42318;
+  --acerta-danger-light: #F97066;
+  --acerta-gray: #666666;
+  --acerta-gray-light: #CFCFCF;
 
-  /* Neutros de apoio (derivados) — pra séries secundárias de gráfico e barras
-     decorativas: o manual rejeita paleta multi-colorida, então o que não é
-     verde de ação vira neutro. Calibrado por tema pra passar AA quando usado
-     como texto (badge "info", iniciais de avatar): #9E9E9E no escuro (5.07:1),
-     #666666 no claro (4.69:1) — o antigo #8A8A8A falhava nos dois. */
-  --aresta-gray: #9E9E9E;
-  --aresta-gray-light: #CFCFCF;
+  /* ── Semânticas — modo claro (nativo) ── */
+  --acerta-color-primary: var(--acerta-amber);
+  --acerta-color-primary-contrast: var(--acerta-graphite);
+  --acerta-color-primary-text: var(--acerta-amber-text);
+  --acerta-color-secondary: var(--acerta-indigo);
+  --acerta-color-secondary-contrast: var(--acerta-white);
+  --acerta-color-secondary-text: var(--acerta-indigo);
+  --acerta-color-heading: var(--acerta-indigo);
+  --acerta-color-text: var(--acerta-graphite);
+  --acerta-color-text-muted: rgba(30, 30, 30, 0.65);
+  --acerta-color-bg: var(--acerta-ice);
+  --acerta-color-bg-muted: #EEF0F4;
+  --acerta-color-surface: var(--acerta-white);
+  --acerta-color-border: rgba(30, 30, 30, 0.12);
+  --acerta-color-success: var(--acerta-success);
+  --acerta-color-danger: var(--acerta-danger);
+  --acerta-color-warning: var(--acerta-amber-text);
 
-  /* Semânticas — modo escuro (padrão nativo da Aresta) */
-  --aresta-color-primary: var(--aresta-green);
-  --aresta-color-primary-contrast: var(--aresta-true-dark);
-  --aresta-color-text: var(--aresta-white);
-  --aresta-color-text-muted: rgba(255, 255, 255, 0.55);
-  --aresta-color-bg: var(--aresta-true-dark);
-  --aresta-color-bg-muted: var(--aresta-surface-ui);
-  --aresta-color-surface: var(--aresta-surface-ui);
-  --aresta-color-border: rgba(255, 255, 255, 0.12);
-  --aresta-color-success: var(--aresta-green);
-  --aresta-color-danger: var(--aresta-danger-light);
-  --aresta-color-warning: var(--aresta-amber-light);
+  /* ── Tipografia (brandbook, seção 4) ── */
+  --acerta-font-family: 'Inter', 'DM Sans', system-ui, sans-serif;
+  --acerta-font-display: 'Plus Jakarta Sans', 'Outfit', 'Inter', system-ui, sans-serif;
+  --acerta-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
 
-  --aresta-font-family: 'Inter', system-ui, sans-serif;
-  /* Space Grotesk é exclusiva do wordmark do logo (manual, seção 05) —
-     não use em texto de interface. */
-  --aresta-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-  --aresta-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  /* ── Geometria (brandbook, seção 6, regra 1: raios de 6px a 8px) ── */
+  --acerta-radius: 6px;      /* controles: botões, inputs, badges */
+  --acerta-radius-lg: 8px;   /* cards e módulos */
+  --acerta-radius-xl: 12px;  /* login e modais — único degrau acima do brandbook */
 
-  /* Escala de raios — antes só havia 10/16; a proposta arredonda mais os
-     contêineres grandes (cards) e mantém os controles um degrau abaixo. */
-  --aresta-radius: 12px;      /* controles: botões, inputs, badges */
-  --aresta-radius-lg: 16px;   /* cards e módulos */
-  --aresta-radius-xl: 20px;   /* cards de destaque (login, modais) */
+  --acerta-shadow: 0 1px 2px rgba(30, 30, 30, 0.05), 0 6px 20px rgba(58, 43, 113, 0.06);
+  --acerta-shadow-lg: 0 2px 4px rgba(30, 30, 30, 0.05), 0 20px 48px rgba(58, 43, 113, 0.12);
 
-  /* Sombra em duas camadas: uma de contato (curta) + uma ambiente (difusa).
-     Mais suave que a única de antes — a profundidade vem de borda + sombra. */
-  --aresta-shadow: 0 1px 2px rgba(0, 0, 0, 0.30), 0 6px 20px rgba(0, 0, 0, 0.22);
-  --aresta-shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.30), 0 20px 48px rgba(0, 0, 0, 0.34);
-
-  /* Escala de espaçamento — pra unificar o "respiro" entre os 17 componentes
-     (hoje cada um usa valores soltos: 6, 8, 12, 28, 32...). */
-  --aresta-space-xs: 4px;
-  --aresta-space-sm: 8px;
-  --aresta-space-md: 16px;
-  --aresta-space-lg: 24px;
-  --aresta-space-xl: 32px;
-  --aresta-space-2xl: 48px;
+  --acerta-space-xs: 4px;
+  --acerta-space-sm: 8px;
+  --acerta-space-md: 16px;
+  --acerta-space-lg: 24px;
+  --acerta-space-xl: 32px;
+  --acerta-space-2xl: 48px;
 }
 
-/* Modo claro (alternativo) — ativado REMOVENDO a classe .dark do <html>
-   (ver docs/brand/components/navbar.html pro script que detecta/alterna isso).
-   Mesmas variáveis semânticas, valores do Light System. No claro, o verde de
-   ação é o Deep Green — o Matrix Green puro não tem contraste sobre branco. */
-:root:not(.dark) {
-  --aresta-color-primary: var(--aresta-green-deep);
-  /* Ink Black sobre Deep Green (6.32:1) — o branco anterior fazia 3.07:1 e falhava AA
-     em botão/aba/chip. Também espelha o modo escuro (texto escuro sobre o verde). */
-  --aresta-color-primary-contrast: var(--aresta-ink);
-  --aresta-color-text: var(--aresta-ink);
-  /* 0.62 (5.49:1) — 0.55 fazia 4.29:1 sobre branco e falhava AA por pouco. */
-  --aresta-color-text-muted: rgba(13, 13, 13, 0.62);
-  --aresta-color-bg: var(--aresta-light);
-  --aresta-color-bg-muted: var(--aresta-surface-light);
-  --aresta-color-surface: var(--aresta-white);
-  --aresta-color-border: rgba(13, 13, 13, 0.12);
-  /* Tons de TEXTO de estado no claro, mais escuros que os tokens crus (que seguem valendo
-     pra fundos/bordas): Deep Green puro fazia 2.60:1 como texto de badge, #D92D20 fazia
-     3.85:1 e #CA8A04 fazia 2.46:1. Os valores abaixo passam de 4.5:1 sobre as tintas. */
-  --aresta-color-success: #00702E;
-  --aresta-color-danger: #B42318;
-  --aresta-color-warning: #854D0E;
-  --aresta-gray: #666666;
-  --aresta-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 20px rgba(0, 0, 0, 0.06);
-  --aresta-shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.05), 0 20px 48px rgba(0, 0, 0, 0.10);
+/* Modo escuro (alternativo) — ativado pela classe .dark no <html>. */
+:root.dark {
+  --acerta-color-primary: var(--acerta-amber);
+  --acerta-color-primary-contrast: var(--acerta-graphite);
+  --acerta-color-primary-text: var(--acerta-amber);           /* 6,55:1 sobre Grafite */
+  --acerta-color-secondary: var(--acerta-indigo-bright);
+  --acerta-color-secondary-contrast: var(--acerta-white);
+  --acerta-color-secondary-text: var(--acerta-indigo-light);
+  --acerta-color-heading: var(--acerta-white);
+  --acerta-color-text: var(--acerta-white);
+  --acerta-color-text-muted: rgba(255, 255, 255, 0.62);
+  --acerta-color-bg: var(--acerta-graphite-deep);
+  --acerta-color-bg-muted: #26262A;
+  --acerta-color-surface: var(--acerta-graphite);
+  --acerta-color-border: rgba(255, 255, 255, 0.12);
+  --acerta-color-success: var(--acerta-success-light);
+  --acerta-color-danger: var(--acerta-danger-light);
+  --acerta-color-warning: var(--acerta-amber);
+  --acerta-gray: #9E9E9E;
+  --acerta-shadow: 0 1px 2px rgba(0, 0, 0, 0.30), 0 6px 20px rgba(0, 0, 0, 0.22);
+  --acerta-shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.30), 0 20px 48px rgba(0, 0, 0, 0.34);
 }
 
 html {
-  background: var(--aresta-color-bg);
+  background: var(--acerta-color-bg);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: var(--aresta-font-family);
+  font-family: var(--acerta-font-family);
   line-height: 1.5;
-  color: var(--aresta-color-text);
-  background: var(--aresta-color-bg);
+  color: var(--acerta-color-text);
+  background: var(--acerta-color-bg);
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-/* ── Barra de rolagem ──
-   Usa as mesmas variáveis semânticas de cor (troca sozinha entre claro/escuro via .dark),
-   em vez da barra padrão do navegador — Firefox (scrollbar-color) e Chrome/Edge/Safari
-   (::-webkit-scrollbar) precisam de sintaxes diferentes, por isso as duas abaixo. */
+/* Títulos em Plus Jakarta Sans, Índigo no claro (brandbook: "títulos de seção"). */
+h1, h2, h3, h4 {
+  font-family: var(--acerta-font-display);
+  color: var(--acerta-color-heading);
+  letter-spacing: -0.01em;
+}
+
+/* Algarismos tabulares pra valores, datas e números de documento (BPO & Fiscal). */
+.acerta-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Barra de rolagem ── */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--aresta-color-border) transparent;
+  scrollbar-color: var(--acerta-color-border) transparent;
 }
 
 ::-webkit-scrollbar {
@@ -145,76 +149,77 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: var(--aresta-color-border);
+  background-color: var(--acerta-color-border);
   border-radius: 999px;
-  border: 2px solid var(--aresta-color-bg);
+  border: 2px solid var(--acerta-color-bg);
   background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: var(--aresta-color-text-muted);
+  background-color: var(--acerta-color-text-muted);
   background-clip: padding-box;
 }
 
 /* ── Formulários ── */
 
-.aresta-label {
+.acerta-label {
   display: block;
   font-size: 14px;
   font-weight: 600;
-  color: var(--aresta-color-text);
+  color: var(--acerta-color-text);
   margin-bottom: 6px;
 }
 
-.aresta-input {
+.acerta-input {
   width: 100%;
   box-sizing: border-box;
-  border-radius: 10px;
-  border: 1px solid var(--aresta-color-border);
+  border-radius: var(--acerta-radius);
+  border: 1px solid var(--acerta-color-border);
   padding: 10px 14px;
   font-size: 14px;
   font-family: inherit;
-  color: var(--aresta-color-text);
-  background: var(--aresta-color-surface);
+  color: var(--acerta-color-text);
+  background: var(--acerta-color-surface);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-/* Anel de foco suave (halo translúcido) em vez da borda dura de 1px de antes —
-   mais visível pra quem navega por teclado, sem "pular" o layout. */
-.aresta-input:focus {
+/* Foco em Índigo (navegação estrutural), não no Âmbar — o Âmbar fica reservado à ação. */
+.acerta-input:focus {
   outline: none;
-  border-color: var(--aresta-color-primary);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--aresta-color-primary) 25%, transparent);
+  border-color: var(--acerta-color-secondary-text);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--acerta-color-secondary-text) 22%, transparent);
 }
 
-.aresta-error-text {
+.acerta-error-text {
   margin-top: 4px;
   font-size: 12px;
   font-weight: 600;
-  color: var(--aresta-color-danger);
+  color: var(--acerta-color-danger);
 }
 
-.aresta-error-block {
-  margin-bottom: var(--aresta-space-md);
-  border-radius: var(--aresta-radius);
-  border: 1px solid rgba(217, 45, 32, 0.35);
-  background: rgba(217, 45, 32, 0.12);
+.acerta-error-block {
+  margin-bottom: var(--acerta-space-md);
+  border-radius: var(--acerta-radius);
+  border: 1px solid color-mix(in srgb, var(--acerta-color-danger) 35%, transparent);
+  background: color-mix(in srgb, var(--acerta-color-danger) 10%, transparent);
   padding: 12px 16px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--aresta-color-danger);
+  color: var(--acerta-color-danger);
 }
 
-/* ── Botões ── */
+/* ── Botões ──
+   Hierarquia de ação por cor (brandbook, seção 6, regra 2):
+   - .acerta-btn-primary   → Âmbar: SÓ a ação principal da tela, no máximo 1 por bloco.
+   - .acerta-btn-secondary → Índigo: ações secundárias e navegação estrutural.
+   - .acerta-btn-text      → ações terciárias (cancelar, voltar, links de rodapé). */
 
-.aresta-btn {
+.acerta-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  /* Retangular arredondado em vez de pílula: acompanha o raio dos cards e
-     lembra menos "botão de site institucional", mais ferramenta de trabalho. */
-  border-radius: var(--aresta-radius);
+  border-radius: var(--acerta-radius);
   padding: 10px 20px;
   font-size: 14px;
   font-weight: 600;
@@ -222,42 +227,44 @@ body {
   text-decoration: none;
   border: none;
   cursor: pointer;
-  transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  transition: filter 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
-/* Branco no escuro / preto no claro — contraste sempre invertido em relação ao fundo */
-.aresta-btn-primary {
-  background: var(--aresta-color-text);
-  color: var(--aresta-color-bg);
+.acerta-btn-primary {
+  background: var(--acerta-color-primary);
+  color: var(--acerta-color-primary-contrast);
 }
 
-.aresta-btn-primary:hover {
-  opacity: 0.9;
+.acerta-btn-primary:hover {
+  filter: brightness(1.08);
 }
 
-/* Verde de ação da marca: Matrix Green no escuro (texto escuro por cima),
-   Deep Green no claro (texto branco por cima) — via --aresta-color-primary-contrast. */
-.aresta-btn-accent {
-  background: var(--aresta-color-primary);
-  color: var(--aresta-color-primary-contrast);
+.acerta-btn-secondary {
+  background: var(--acerta-color-secondary);
+  color: var(--acerta-color-secondary-contrast);
 }
 
-.aresta-btn-accent:hover {
-  opacity: 0.9;
+.acerta-btn-secondary:hover {
+  filter: brightness(1.15);
 }
 
-.aresta-btn-text {
+.acerta-btn:focus-visible {
+  outline: 2px solid var(--acerta-color-secondary-text);
+  outline-offset: 2px;
+}
+
+.acerta-btn-text {
   background: transparent;
-  color: var(--aresta-color-text-muted);
+  color: var(--acerta-color-text-muted);
   padding: 10px 4px;
 }
 
-.aresta-btn-text:hover {
-  color: var(--aresta-color-text);
+.acerta-btn-text:hover {
+  color: var(--acerta-color-text);
 }
 
 /* ── Código / metadados ── */
 
 code, kbd, pre, samp {
-  font-family: var(--aresta-font-mono);
+  font-family: var(--acerta-font-mono);
 }
