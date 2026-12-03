@@ -243,10 +243,17 @@
   outline: none;
 }
 
+/* Atalho de atendimento humano também antes do login (brandbook, seção 6, regra 5). */
 .acerta-login__meta {
   margin-top: var(--acerta-space-md);
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.62);
+  text-decoration: none;
+}
+
+.acerta-login__meta:hover {
+  color: var(--acerta-white);
+  text-decoration: underline;
 }
 
 .acerta-login-split {
