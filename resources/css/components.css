@@ -1,0 +1,2254 @@
+/* Navbar */
+.aresta-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px var(--aresta-space-lg);
+  background: var(--aresta-surface-ui);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.aresta-navbar__brand { display: flex; align-items: center; }
+
+.aresta-navbar__actions { display: flex; align-items: center; gap: 12px; }
+
+.aresta-hidden { display: none; }
+
+.aresta-theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Verde na interação (é o controle de ação da navbar) — regra "verde só na ação". */
+.aresta-theme-toggle:hover,
+.aresta-theme-toggle:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: color-mix(in srgb, var(--aresta-green) 45%, transparent);
+  color: #fff;
+  outline: none;
+}
+
+.aresta-navbar__dropdown-wrapper { position: relative; }
+
+.aresta-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  cursor: default;
+}
+
+.aresta-avatar--photo { object-fit: cover; }
+
+.aresta-navbar__dropdown {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  /* padding-top (em vez de margin-top) mantém essa faixa DENTRO da caixa do dropdown,
+     então o mouse nunca "sai" de um elemento hoverable ao descer do avatar até o menu. */
+  padding-top: 8px;
+  min-width: 240px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+/* Aparece no hover OU no foco (acessível via teclado) — sem precisar de JS */
+.aresta-navbar__dropdown-wrapper:hover .aresta-navbar__dropdown,
+.aresta-navbar__dropdown-wrapper:focus-within .aresta-navbar__dropdown {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.aresta-navbar__dropdown-card {
+  background: var(--aresta-surface-ui);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--aresta-radius-lg);
+  padding: var(--aresta-space-md);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.30), 0 20px 48px rgba(0, 0, 0, 0.34);
+  transform: translateY(4px);
+  transition: transform 0.15s ease;
+}
+
+.aresta-navbar__dropdown-wrapper:hover .aresta-navbar__dropdown-card,
+.aresta-navbar__dropdown-wrapper:focus-within .aresta-navbar__dropdown-card {
+  transform: translateY(0);
+}
+
+.aresta-navbar__dropdown-name { margin: 0; font-size: 14px; font-weight: 600; color: #fff; }
+/* E-mail em mono: identificador de sistema, não texto de leitura (DNA da marca). */
+.aresta-navbar__dropdown-email {
+  margin: 2px 0 0;
+  font-family: var(--aresta-font-mono);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+}
+.aresta-navbar__dropdown-department { margin: 2px 0 0; font-size: 12px; color: rgba(255, 255, 255, 0.5); }
+.aresta-navbar__dropdown-card p:last-of-type { margin-bottom: 10px; }
+.aresta-navbar__logout {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 600; color: var(--aresta-danger-light); text-decoration: none;
+}
+.aresta-navbar__logout:hover { text-decoration: underline; }
+
+/* Footer */
+.aresta-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--aresta-space-md) var(--aresta-space-lg);
+  border-top: 1px solid var(--aresta-color-border);
+  color: var(--aresta-color-text-muted);
+}
+
+/* Mono: o copyright é metadado, não texto de leitura — e o wordmark é caixa baixa. */
+.aresta-footer__copyright {
+  margin: 0;
+  font-family: var(--aresta-font-mono);
+  font-size: 12px;
+}
+
+.aresta-footer__links {
+  display: flex;
+  gap: 4px;
+}
+
+/* Login */
+.aresta-login {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--aresta-true-dark);
+  color: var(--aresta-white);
+}
+
+/* Glow mais discreto que o oficial (18% em vez de 30%) — presença da marca sem competir
+   com o card. */
+.aresta-login__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(640px circle at 76% 60%,
+    color-mix(in srgb, var(--aresta-green) 18%, transparent), transparent 60%);
+}
+
+.aresta-login__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--aresta-space-sm);
+  text-align: center;
+  max-width: 384px;
+  width: 100%;
+  padding: var(--aresta-space-2xl) var(--aresta-space-xl) var(--aresta-space-lg);
+  border-radius: var(--aresta-radius-xl);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--aresta-surface-ui);
+  box-shadow: var(--aresta-shadow-lg);
+}
+
+.aresta-login__card h1 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: var(--aresta-space-md) 0 0;
+}
+
+.aresta-login__card p {
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 26ch;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0 0 var(--aresta-space-md);
+}
+
+.aresta-login__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: var(--aresta-radius);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  padding: 12px 20px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* No hover/foco, a borda ganha o verde de ação — é o único ponto de interação da tela,
+   então é onde o verde pode aparecer (regra "verde só na ação"). */
+.aresta-login__button:hover,
+.aresta-login__button:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: color-mix(in srgb, var(--aresta-green) 45%, transparent);
+  outline: none;
+}
+
+.aresta-login__meta {
+  margin-top: var(--aresta-space-md);
+  font-family: var(--aresta-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.aresta-login-split {
+  display: flex;
+  min-height: 100vh;
+  background: var(--aresta-true-dark);
+  color: var(--aresta-white);
+}
+
+.aresta-login-split__panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--aresta-space-md);
+  max-width: 480px;
+  padding: var(--aresta-space-2xl);
+  background: var(--aresta-surface-ui);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glow mais discreto que o oficial (18% em vez de 32%) — mesma dosagem do login básico. */
+.aresta-login-split__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(600px circle at 20% 30%,
+    color-mix(in srgb, var(--aresta-green) 18%, transparent), transparent 62%);
+}
+
+.aresta-login-split__panel > *:not(.aresta-login-split__glow) {
+  position: relative;
+}
+
+/* Filho direto de um flex column esticaria (align-self: stretch por padrão), distorcendo a
+   largura da imagem — trava no tamanho natural. */
+.aresta-login-split__panel > img {
+  align-self: flex-start;
+}
+
+.aresta-login-split__panel h1 {
+  margin: var(--aresta-space-lg) 0 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.aresta-login-split__panel p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 340px;
+}
+
+.aresta-login-split__illustration {
+  margin-top: var(--aresta-space-xl);
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.aresta-login-split__form {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--aresta-space-2xl);
+}
+
+.aresta-login-split__card {
+  width: 100%;
+  max-width: 360px;
+}
+
+.aresta-login-split__card h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.aresta-login-split__card > p {
+  margin: 0 0 var(--aresta-space-lg);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.aresta-login-split__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: var(--aresta-radius);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  padding: 12px 20px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Verde de ação no hover/foco — mesma regra do login básico. */
+.aresta-login-split__button:hover,
+.aresta-login-split__button:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: color-mix(in srgb, var(--aresta-green) 45%, transparent);
+  outline: none;
+}
+
+.aresta-login-split__footer {
+  margin: var(--aresta-space-md) 0 0 !important;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Único link da tela — pode usar o verde de ação (Matrix Green funciona sobre escuro). */
+.aresta-login-split__footer a {
+  color: var(--aresta-green);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.aresta-login-split__footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+  .aresta-login-split {
+    flex-direction: column;
+  }
+
+  .aresta-login-split__panel {
+    max-width: none;
+    padding: var(--aresta-space-xl);
+  }
+
+  .aresta-login-split__illustration {
+    display: none;
+  }
+}
+
+/* Botões */
+/* Botão de perigo — mesmo padrão em confirmacao-exclusao.html, detalhes.html e
+   formulario-secoes.html. */
+.aresta-btn-danger {
+  background: var(--aresta-color-danger);
+  color: var(--aresta-white);
+}
+
+.aresta-btn-danger:hover {
+  opacity: 0.9;
+}
+
+.dark .aresta-btn-danger {
+  background: var(--aresta-danger-light);
+  color: var(--aresta-surface-ui);
+}
+
+/* Toggle (switch) */
+/* CONFLITO NÃO RESOLVIDO (ver relatório): configuracoes.html e formulario-secoes.html
+   incluem "flex-shrink: 0" neste seletor; formulario.html não inclui. Mantido aqui só o
+   subconjunto comum aos três arquivos. */
+.aresta-toggle {
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.aresta-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.aresta-toggle__track {
+  display: inline-flex;
+  align-items: center;
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--aresta-color-border);
+  padding: 2px;
+  transition: background-color 0.15s ease;
+}
+
+.aresta-toggle__thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--aresta-white);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease;
+}
+
+.aresta-toggle input:checked ~ .aresta-toggle__track {
+  background: var(--aresta-color-primary);
+}
+
+.aresta-toggle input:checked ~ .aresta-toggle__track .aresta-toggle__thumb {
+  transform: translateX(18px);
+}
+
+/* Modais */
+.aresta-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  z-index: 40;
+}
+
+.aresta-modal-state:checked ~ .aresta-modal-overlay {
+  display: flex;
+}
+
+/* CONFLITO NÃO RESOLVIDO (ver relatório): formulario.html adiciona
+   "max-height: 80vh; overflow-y: auto;" a este seletor (o modal ali tem busca + grade de
+   ícones, mais alto); confirmacao-exclusao.html não inclui. Mantido aqui só o subconjunto
+   comum aos dois arquivos. */
+.aresta-modal {
+  width: 100%;
+  max-width: 360px;
+  padding: var(--aresta-space-lg);
+  border-radius: var(--aresta-radius-xl);
+  background: var(--aresta-color-surface);
+  border: 1px solid var(--aresta-color-border);
+  box-shadow: var(--aresta-shadow-lg);
+}
+
+.aresta-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.aresta-modal__header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--aresta-color-text);
+}
+
+.aresta-modal__close {
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-modal__close:hover {
+  color: var(--aresta-color-text);
+}
+
+/* Conteúdo de texto/ações — usado no modal de confirmação (confirmacao-exclusao.html). */
+.aresta-modal__text {
+  margin: 0 0 var(--aresta-space-lg);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-modal__text strong {
+  color: var(--aresta-color-text);
+}
+
+.aresta-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--aresta-space-sm);
+}
+
+/* Busca + grade de ícones — usado no modal de escolha de ícone (formulario.html). */
+.aresta-modal__search {
+  margin-bottom: var(--aresta-space-md);
+}
+
+.aresta-modal__icon-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--aresta-space-sm);
+}
+
+.aresta-modal__icon-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: 1px solid var(--aresta-color-border);
+  background: transparent;
+  color: var(--aresta-color-text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.aresta-modal__icon-option:hover {
+  color: var(--aresta-color-primary);
+  border-color: var(--aresta-color-primary);
+}
+
+/* Wrapper de demonstração do modal de confirmação (confirmacao-exclusao.html). */
+.aresta-confirm-demo {
+  padding: var(--aresta-space-lg);
+}
+
+/* Badges */
+.aresta-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.aresta-badge--success {
+  background: color-mix(in srgb, var(--aresta-color-success) 15%, transparent);
+  color: var(--aresta-color-success);
+}
+
+.aresta-badge--danger {
+  background: color-mix(in srgb, var(--aresta-color-danger) 15%, transparent);
+  color: var(--aresta-color-danger);
+}
+
+/* Mesmo ajuste do .aresta-error-text em tokens.css: vermelho escuro fica com pouco contraste
+   sobre fundo escuro, então troca pro vermelho claro no tema dark. */
+.dark .aresta-badge--danger {
+  background: color-mix(in srgb, var(--aresta-danger-light) 18%, transparent);
+  color: var(--aresta-danger-light);
+}
+
+/* Badges extra (info/warning), usados só no dashboard-analytics.html. */
+.aresta-badge--info {
+  background: color-mix(in srgb, var(--aresta-gray) 15%, transparent);
+  color: var(--aresta-gray);
+}
+
+.aresta-badge--warning {
+  background: color-mix(in srgb, var(--aresta-color-warning) 18%, transparent);
+  color: var(--aresta-color-warning);
+}
+
+/* Cards (dashboard) */
+.aresta-dashboard {
+  padding: var(--aresta-space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--aresta-space-lg);
+}
+
+.aresta-dashboard__section {
+  padding: var(--aresta-space-lg);
+  border-radius: var(--aresta-radius-lg);
+  background: var(--aresta-color-surface);
+  border: 1px solid var(--aresta-color-border);
+  box-shadow: var(--aresta-shadow);
+}
+
+/* Rótulo de categoria: mono em caixa alta — nomeia o grupo sem competir com os cards. */
+.aresta-dashboard__section h2 {
+  margin: 0 0 var(--aresta-space-md);
+  font-family: var(--aresta-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-dashboard__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--aresta-space-md);
+}
+
+.aresta-dashboard__card {
+  display: block;
+  padding: var(--aresta-space-md);
+  border-radius: var(--aresta-radius-lg);
+  /* Tinta relativa à cor do texto, em vez de --aresta-color-bg-muted: dentro do container
+     (.aresta-dashboard__section, que usa --aresta-color-surface), os dois tokens têm o mesmo valor
+     no tema escuro (#1A1A1A) e o card ficaria invisível. Essa abordagem sempre contrasta,
+     não importa o fundo por trás. */
+  background: color-mix(in srgb, var(--aresta-color-text) 4%, transparent);
+  border: 1px solid var(--aresta-color-border);
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.aresta-dashboard__card:hover {
+  border-color: var(--aresta-card-color, var(--aresta-color-primary));
+  box-shadow: var(--aresta-shadow);
+  transform: translateY(-1px);
+}
+
+.aresta-dashboard__card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--aresta-space-md);
+}
+
+/* Quadrado arredondado com tinta da cor do card — âncora visual do ícone (ref. TailAdmin). */
+.aresta-dashboard__card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--aresta-card-color, var(--aresta-color-primary)) 12%, transparent);
+  color: var(--aresta-card-color, var(--aresta-color-primary));
+}
+
+.aresta-dashboard__card-fav {
+  display: flex;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--aresta-color-text-muted);
+  cursor: pointer;
+}
+
+.aresta-dashboard__card-fav:hover {
+  color: var(--aresta-card-color, var(--aresta-color-primary));
+}
+
+.aresta-dashboard__card-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--aresta-color-text);
+}
+
+.aresta-dashboard__card-text {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--aresta-color-text-muted);
+}
+
+/* Tabelas/listagem */
+.aresta-listagem {
+  padding: var(--aresta-space-lg);
+}
+
+.aresta-listagem__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--aresta-space-md);
+}
+
+.aresta-listagem__header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--aresta-color-text);
+}
+
+.aresta-listagem__card {
+  padding: var(--aresta-space-lg);
+  border-radius: var(--aresta-radius-lg);
+  background: var(--aresta-color-surface);
+  border: 1px solid var(--aresta-color-border);
+  box-shadow: var(--aresta-shadow);
+}
+
+.aresta-listagem__toolbar {
+  display: flex;
+  gap: var(--aresta-space-sm);
+  margin-bottom: var(--aresta-space-md);
+}
+
+.aresta-listagem__toolbar .aresta-input {
+  max-width: 280px;
+}
+
+.aresta-listagem__filter {
+  max-width: 180px;
+}
+
+.aresta-listagem__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.aresta-listagem__table th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--aresta-color-text-muted);
+  padding: 0 12px 12px;
+}
+
+/* Divisória sólida hairline (antes tracejada) — menos ruído visual. */
+.aresta-listagem__table td {
+  padding: 12px;
+  font-size: 14px;
+  color: var(--aresta-color-text);
+  border-top: 1px solid var(--aresta-color-border);
+}
+
+.aresta-listagem__col-acoes {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.aresta-listagem__nome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.aresta-listagem__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--aresta-color-primary) 15%, transparent);
+  /* Iniciais são texto: usa o verde-texto (--aresta-color-success), que no escuro é o
+     mesmo Matrix Green e no claro é o tom calibrado pra AA — Deep Green puro falhava. */
+  color: var(--aresta-color-success);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.aresta-listagem__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-left: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--aresta-color-border);
+  background: transparent;
+  color: var(--aresta-color-text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.aresta-listagem__icon-btn:hover {
+  color: var(--aresta-color-text);
+  background: color-mix(in srgb, var(--aresta-color-text) 8%, transparent);
+}
+
+/* Hover do excluir com tinta vermelha — anuncia o perigo antes do clique. */
+.aresta-listagem__icon-btn--danger:hover {
+  color: var(--aresta-color-danger);
+  background: color-mix(in srgb, var(--aresta-color-danger) 10%, transparent);
+  border-color: color-mix(in srgb, var(--aresta-color-danger) 35%, transparent);
+}
+
+.dark .aresta-listagem__icon-btn--danger:hover {
+  color: var(--aresta-danger-light);
+  background: color-mix(in srgb, var(--aresta-danger-light) 12%, transparent);
+  border-color: color-mix(in srgb, var(--aresta-danger-light) 35%, transparent);
+}
+
+.aresta-listagem__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--aresta-space-md);
+  font-size: 13px;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-listagem__pagination-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.aresta-listagem__pagination .aresta-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Detalhes */
+.aresta-detalhes-page {
+  padding: var(--aresta-space-lg);
+}
+
+.aresta-detalhes-card {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--aresta-space-lg);
+  border-radius: var(--aresta-radius-lg);
+  background: var(--aresta-color-surface);
+  border: 1px solid var(--aresta-color-border);
+  box-shadow: var(--aresta-shadow);
+}
+
+.aresta-detalhes-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--aresta-space-lg);
+}
+
+.aresta-detalhes-card__back {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--aresta-color-text-muted);
+  text-decoration: none;
+}
+
+.aresta-detalhes-card__back:hover {
+  color: var(--aresta-color-text);
+}
+
+.aresta-detalhes-card__header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--aresta-color-text);
+}
+
+.aresta-detalhes-card__actions {
+  display: flex;
+  gap: var(--aresta-space-sm);
+  flex-shrink: 0;
+}
+
+.aresta-detalhes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--aresta-space-md) 20px;
+  margin: 0;
+}
+
+.aresta-detalhes-grid__full {
+  grid-column: 1 / -1;
+}
+
+.aresta-detalhes-grid dt {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--aresta-color-text-muted);
+  margin-bottom: 4px;
+}
+
+.aresta-detalhes-grid dd {
+  margin: 0;
+  font-size: 14px;
+  color: var(--aresta-color-text);
+}
+
+/* Formulários */
+.aresta-form-page {
+  padding: var(--aresta-space-lg);
+}
+
+.aresta-form-card {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--aresta-space-lg);
+  border-radius: var(--aresta-radius-lg);
+  background: var(--aresta-color-surface);
+  border: 1px solid var(--aresta-color-border);
+  box-shadow: var(--aresta-shadow);
+}
+
+.aresta-form-card__title {
+  margin: 0 0 var(--aresta-space-lg);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--aresta-color-text);
+}
+
+.aresta-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--aresta-space-md) 20px;
+}
+
+.aresta-form-grid__full {
+  grid-column: 1 / -1;
+}
+
+.aresta-form-icone {
+  display: flex;
+  gap: var(--aresta-space-sm);
+}
+
+.aresta-form-icone__preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--aresta-color-border);
+  background: color-mix(in srgb, var(--aresta-color-primary) 10%, transparent);
+  color: var(--aresta-color-primary);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.aresta-form-icone__preview:hover {
+  border-color: var(--aresta-color-primary);
+}
+
+.aresta-form-categoria {
+  display: flex;
+  gap: var(--aresta-space-sm);
+}
+
+.aresta-form-categoria__add {
+  flex-shrink: 0;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.aresta-form-ativo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  align-self: end;
+}
+
+.aresta-form-ativo__label {
+  margin: 0;
+}
+
+.aresta-form-card__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--aresta-space-sm);
+  margin-top: var(--aresta-space-lg);
+}
+
+/* Formulário em seções */
+html {
+  scroll-behavior: smooth;
+}
+
+.aresta-form-sections {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--aresta-space-lg);
+  padding: var(--aresta-space-lg);
+}
+
+.aresta-form-sections__sidebar {
+  position: sticky;
+  top: var(--aresta-space-lg);
+  flex-shrink: 0;
+  width: 200px;
+  padding: var(--aresta-space-md);
+  border-radius: var(--aresta-radius-lg);
+  background: var(--aresta-color-surface);
+  border: 1px solid var(--aresta-color-border);
+  box-shadow: var(--aresta-shadow);
+}
+
+.aresta-form-sections__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.aresta-form-sections__nav a {
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--aresta-color-text-muted);
+  text-decoration: none;
+}
+
+.aresta-form-sections__nav a:hover {
+  /* Tinta relativa (não --aresta-color-bg-muted): dentro do container do sidebar, que já usa
+     --aresta-color-surface, os dois tokens colidem no tema escuro (mesmo valor) e o hover
+     ficaria invisível. */
+  background: color-mix(in srgb, var(--aresta-color-text) 6%, transparent);
+  color: var(--aresta-color-text);
+}
+
+/* Item ativo: texto na cor de CONTRASTE do verde (preto sobre Matrix Green no escuro,
+   branco sobre Deep Green no claro) — o branco fixo anterior falhava sobre o verde claro. */
+.aresta-form-sections__nav a.is-active,
+.aresta-form-sections:has(#secao-geral:target) .aresta-form-sections__nav a[href="#secao-geral"],
+.aresta-form-sections:has(#secao-acesso:target) .aresta-form-sections__nav a[href="#secao-acesso"],
+.aresta-form-sections:has(#secao-contas:target) .aresta-form-sections__nav a[href="#secao-contas"],
+.aresta-form-sections:has(#secao-email:target) .aresta-form-sections__nav a[href="#secao-email"],
+.aresta-form-sections:has(#secao-notificacoes:target) .aresta-form-sections__nav a[href="#secao-notificacoes"],
+.aresta-form-sections:has(#secao-encerrar:target) .aresta-form-sections__nav a[href="#secao-encerrar"] {
+  background: var(--aresta-color-primary);
+  color: var(--aresta-color-primary-contrast);
+}
+
+/* Quando outra seção vira :target, tira o destaque "ativo por padrão" do primeiro item */
+.aresta-form-sections:has(#secao-acesso:target) .aresta-form-sections__nav a[href="#secao-geral"],
+.aresta-form-sections:has(#secao-contas:target) .aresta-form-sections__nav a[href="#secao-geral"],
+.aresta-form-sections:has(#secao-email:target) .aresta-form-sections__nav a[href="#secao-geral"],
+.aresta-form-sections:has(#secao-notificacoes:target) .aresta-form-sections__nav a[href="#secao-geral"],
+.aresta-form-sections:has(#secao-encerrar:target) .aresta-form-sections__nav a[href="#secao-geral"] {
+  background: transparent;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-form-sections__nav-danger {
+  color: var(--aresta-color-danger) !important;
+}
+
+.dark .aresta-form-sections__nav-danger {
+  color: var(--aresta-danger-light) !important;
+}
+
+.aresta-form-sections__content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--aresta-space-md);
+}
+
+.aresta-form-sections__section {
+  scroll-margin-top: var(--aresta-space-lg);
+  padding: var(--aresta-space-lg);
+  border-radius: var(--aresta-radius-lg);
+  background: var(--aresta-color-surface);
+  border: 1px solid var(--aresta-color-border);
+  box-shadow: var(--aresta-shadow);
+}
+
+.aresta-form-sections__section h2 {
+  margin: 0 0 var(--aresta-space-md);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--aresta-color-text);
+}
+
+.aresta-form-sections__avatar-row {
+  display: flex;
+  align-items: center;
+  gap: var(--aresta-space-md);
+  margin-bottom: var(--aresta-space-lg);
+}
+
+.aresta-form-sections__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--aresta-color-primary) 15%, transparent);
+  /* Iniciais são texto: verde-texto calibrado pra AA (no escuro é o mesmo Matrix Green). */
+  color: var(--aresta-color-success);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.aresta-form-sections__avatar-change {
+  padding: 4px 0;
+}
+
+.aresta-form-sections__subtext {
+  margin: 0;
+  font-size: 12px;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-form-sections__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--aresta-space-md) 20px;
+  margin-bottom: var(--aresta-space-md);
+}
+
+/* Divisórias sólidas hairline (antes tracejadas) — menos ruído visual. */
+.aresta-form-sections__row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--aresta-color-border);
+}
+
+.aresta-form-sections__row--between {
+  justify-content: space-between;
+}
+
+.aresta-form-sections__radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--aresta-color-text);
+}
+
+.aresta-form-sections__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--aresta-space-sm);
+  margin-top: var(--aresta-space-md);
+  padding-top: var(--aresta-space-md);
+  border-top: 1px solid var(--aresta-color-border);
+}
+
+.aresta-form-sections__info-box {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--aresta-radius);
+  background: color-mix(in srgb, var(--aresta-gray) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--aresta-gray) 30%, transparent);
+}
+
+.aresta-form-sections__info-box p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-form-sections__info-box-title {
+  font-weight: 700 !important;
+  color: var(--aresta-color-text) !important;
+  margin-bottom: 2px !important;
+}
+
+.aresta-form-sections__integration {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--aresta-color-border);
+}
+
+.aresta-form-sections__integration:first-of-type {
+  border-top: none;
+}
+
+.aresta-form-sections__integration-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--aresta-color-text) 6%, transparent);
+  color: var(--aresta-color-text-muted);
+  flex-shrink: 0;
+}
+
+.aresta-form-sections__integration > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.aresta-form-sections__integration p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.aresta-form-sections__integration p:first-child {
+  font-weight: 600;
+  color: var(--aresta-color-text);
+}
+
+.aresta-form-sections__checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--aresta-color-border);
+  font-size: 13px;
+  color: var(--aresta-color-text-muted);
+  cursor: pointer;
+}
+
+.aresta-form-sections__checkbox-row:first-of-type {
+  border-top: none;
+}
+
+.aresta-form-sections__checkbox-row input {
+  margin-top: 3px;
+}
+
+.aresta-form-sections__checkbox-row strong {
+  color: var(--aresta-color-text);
+}
+
+.aresta-form-sections__search {
+  margin-bottom: var(--aresta-space-md);
+  max-width: 280px;
+}
+
+.aresta-form-sections__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.aresta-form-sections__table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--aresta-color-text-muted);
+  padding: 0 8px 10px;
+}
+
+.aresta-form-sections__table td {
+  padding: 10px 8px;
+  font-size: 13px;
+  color: var(--aresta-color-text);
+  border-top: 1px solid var(--aresta-color-border);
+}
+
+@media (max-width: 800px) {
+  .aresta-form-sections {
+    flex-direction: column;
+  }
+
+  .aresta-form-sections__sidebar {
+    position: static;
+    width: 100%;
+  }
+
+  .aresta-form-sections__nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .aresta-form-sections__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Configurações */
+.aresta-config-page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: var(--aresta-space-lg);
+}
+
+.aresta-config-page__title {
+  margin: 0 0 var(--aresta-space-md);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--aresta-color-text);
+}
+
+.aresta-config-card {
+  padding: var(--aresta-space-lg);
+  margin-bottom: var(--aresta-space-md);
+  border-radius: var(--aresta-radius-lg);
+  background: var(--aresta-color-surface);
+  border: 1px solid var(--aresta-color-border);
+  box-shadow: var(--aresta-shadow);
+}
+
+.aresta-config-card h2 {
+  margin: 0 0 var(--aresta-space-md);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--aresta-color-text);
+}
+
+.aresta-config-account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.aresta-config-account__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--aresta-color-primary) 15%, transparent);
+  /* Iniciais são texto: verde-texto calibrado pra AA (no escuro é o mesmo Matrix Green). */
+  color: var(--aresta-color-success);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.aresta-config-account__name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--aresta-color-text);
+}
+
+.aresta-config-account__meta {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--aresta-color-text-muted);
+}
+
+/* E-mail (primeiro meta, logo após o nome) em mono: identificador de sistema, mesmo
+   padrão do dropdown do navbar. O departamento (segundo meta) segue em Inter. */
+.aresta-config-account__name + .aresta-config-account__meta {
+  font-family: var(--aresta-font-mono);
+  font-size: 12px;
+}
+
+.aresta-config-card__hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--aresta-color-text-muted);
+}
+
+/* Divisória sólida hairline (antes tracejada) — menos ruído visual. */
+.aresta-config-pref {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--aresta-space-md);
+  padding: 12px 0;
+  border-top: 1px solid var(--aresta-color-border);
+}
+
+.aresta-config-pref:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.aresta-config-pref__label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--aresta-color-text);
+}
+
+.aresta-config-pref__hint {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-config-card__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--aresta-space-md);
+}
+
+/* Dashboard analytics */
+.aresta-analytics {
+  padding: var(--aresta-space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--aresta-space-md);
+}
+
+.aresta-analytics-header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--aresta-color-text);
+}
+
+.aresta-analytics-breadcrumb {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-analytics-breadcrumb span {
+  margin: 0 4px;
+}
+
+.aresta-analytics-row {
+  display: grid;
+  gap: var(--aresta-space-md);
+}
+
+.aresta-analytics-row--top {
+  grid-template-columns: 1.2fr 1fr;
+}
+
+.aresta-analytics-row--split {
+  grid-template-columns: 1fr 1fr;
+}
+
+.aresta-analytics-row--wide-split {
+  grid-template-columns: 1fr 2fr;
+}
+
+.aresta-analytics-quad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--aresta-space-md);
+}
+
+/* Card: mais respiro + sombra suave (profundidade por borda + sombra, ref. TailAdmin) */
+.aresta-analytics-card {
+  padding: var(--aresta-space-lg);
+  border-radius: var(--aresta-radius-lg);
+  background: var(--aresta-color-surface);
+  border: 1px solid var(--aresta-color-border);
+  box-shadow: var(--aresta-shadow);
+}
+
+.aresta-analytics-card--accent {
+  background: color-mix(in srgb, var(--aresta-color-primary) 12%, var(--aresta-color-surface));
+  border-color: color-mix(in srgb, var(--aresta-color-primary) 30%, var(--aresta-color-border));
+}
+
+.aresta-analytics-card__value {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--aresta-color-text);
+}
+
+.aresta-analytics-card__label {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-analytics-card__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--aresta-color-text);
+}
+
+.aresta-analytics-card__subtext {
+  margin: 0;
+  font-size: 12px;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-analytics-card__subtext--spaced {
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.aresta-analytics-card__footnote {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-analytics-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+/* Tendência como chip com tinta de fundo (ref. TailAdmin) — mais legível que texto solto,
+   e a cor nunca é o único sinal: a seta ↑/↓ vai junto. */
+.aresta-analytics-trend {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.aresta-analytics-trend--up {
+  color: var(--aresta-color-success);
+  background: color-mix(in srgb, var(--aresta-color-success) 12%, transparent);
+}
+
+.aresta-analytics-trend--down {
+  color: var(--aresta-color-danger);
+  background: color-mix(in srgb, var(--aresta-color-danger) 12%, transparent);
+}
+
+.dark .aresta-analytics-trend--down {
+  color: var(--aresta-danger-light);
+  background: color-mix(in srgb, var(--aresta-danger-light) 12%, transparent);
+}
+
+.aresta-analytics-progress {
+  margin-top: 14px;
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--aresta-color-text) 12%, transparent);
+  overflow: hidden;
+}
+
+.aresta-analytics-progress__bar {
+  height: 100%;
+  background: var(--aresta-color-primary);
+  border-radius: 999px;
+}
+
+.aresta-analytics-donut-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.aresta-analytics-donut {
+  flex-shrink: 0;
+  transform: rotate(-90deg);
+}
+
+.aresta-analytics-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-analytics-legend strong {
+  margin-left: 4px;
+  color: var(--aresta-color-text);
+}
+
+.aresta-analytics-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.aresta-analytics-avatar-stack {
+  display: flex;
+}
+
+.aresta-analytics-avatar-stack .aresta-analytics-avatar {
+  margin-left: -8px;
+  border: 2px solid var(--aresta-color-surface);
+}
+
+.aresta-analytics-avatar-stack .aresta-analytics-avatar:first-child {
+  margin-left: 0;
+}
+
+.aresta-analytics-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--aresta-color-primary) 15%, transparent);
+  /* Iniciais são texto: verde-texto calibrado pra AA (no escuro é o mesmo Matrix Green). */
+  color: var(--aresta-color-success);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.aresta-analytics-avatar--more {
+  background: var(--aresta-color-bg-muted);
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-analytics-avatar--sm {
+  width: 18px;
+  height: 18px;
+  font-size: 9px;
+  flex-shrink: 0;
+}
+
+.aresta-analytics-avatar--sq {
+  border-radius: 10px;
+}
+
+.aresta-analytics-highlight-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-analytics-highlight-row strong {
+  color: var(--aresta-color-text);
+  font-weight: 700;
+}
+
+.aresta-analytics-card--schedule {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Divisórias sólidas hairline (antes tracejadas) — menos ruído visual. */
+.aresta-analytics-days {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--aresta-color-border);
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-analytics-days span {
+  width: 32px;
+  padding: 4px 0;
+  border-radius: 10px;
+}
+
+.aresta-analytics-days .is-active {
+  background: var(--aresta-color-primary);
+  color: var(--aresta-color-primary-contrast);
+  font-weight: 700;
+}
+
+.aresta-analytics-agenda {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.aresta-analytics-agenda li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.aresta-analytics-agenda__bar {
+  width: 3px;
+  align-self: stretch;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.aresta-analytics-agenda li > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.aresta-analytics-agenda__time {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-analytics-agenda__title {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--aresta-color-text);
+}
+
+.aresta-analytics-agenda__meta {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-analytics-featured {
+  display: flex;
+  gap: 16px;
+}
+
+.aresta-analytics-featured__art {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: var(--aresta-radius-lg);
+  background: color-mix(in srgb, var(--aresta-color-primary) 15%, transparent);
+  color: var(--aresta-color-primary);
+}
+
+.aresta-analytics-featured__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.aresta-analytics-featured__title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+
+.aresta-analytics-featured__title-row h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--aresta-color-text);
+}
+
+.aresta-analytics-featured__meta {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 12px;
+}
+
+.aresta-analytics-featured__meta p:last-child {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--aresta-color-text);
+  font-weight: 600;
+}
+
+.aresta-analytics-featured__desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-analytics-featured__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Link é texto: verde-texto calibrado pra AA (no escuro é o mesmo Matrix Green). */
+.aresta-analytics-featured__foot a {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--aresta-color-success);
+  text-decoration: none;
+}
+
+.aresta-analytics-upgrade {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--aresta-color-primary);
+  border: none;
+  color: var(--aresta-color-primary-contrast);
+}
+
+.aresta-analytics-upgrade__eyebrow {
+  color: color-mix(in srgb, var(--aresta-color-primary-contrast) 75%, transparent);
+}
+
+.aresta-analytics-upgrade__body h3 {
+  margin: 4px 0 6px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.aresta-analytics-upgrade__body p {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--aresta-color-primary-contrast) 85%, transparent);
+}
+
+.aresta-analytics-upgrade__features {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.aresta-analytics-upgrade__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.aresta-analytics-upgrade__btn-primary {
+  background: var(--aresta-white);
+  color: var(--aresta-surface-ui);
+}
+
+.aresta-analytics-upgrade__btn-ghost {
+  background: color-mix(in srgb, var(--aresta-color-primary-contrast) 15%, transparent);
+  color: var(--aresta-color-primary-contrast);
+}
+
+.aresta-analytics-upgrade__art {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--aresta-color-primary-contrast) 15%, transparent);
+}
+
+/* Abas de período em contêiner segmentado (ref. TailAdmin) */
+.aresta-analytics-range-tabs {
+  display: inline-flex;
+  gap: 2px;
+  margin: 14px 0;
+  padding: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--aresta-color-text) 6%, transparent);
+}
+
+.aresta-analytics-range-tabs button {
+  border: none;
+  background: transparent;
+  color: var(--aresta-color-text-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.aresta-analytics-range-tabs button.is-active {
+  background: var(--aresta-color-primary);
+  color: var(--aresta-color-primary-contrast);
+}
+
+.aresta-analytics-search {
+  margin-bottom: 14px;
+}
+
+.aresta-analytics-line-chart {
+  width: 100%;
+  height: 110px;
+}
+
+.aresta-analytics-chart-points {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aresta-analytics-chart-points li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-analytics-chart-points strong {
+  color: var(--aresta-color-text);
+}
+
+.aresta-analytics-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.aresta-analytics-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--aresta-color-text-muted);
+  padding: 0 8px 10px;
+}
+
+.aresta-analytics-table td {
+  padding: 12px 8px;
+  font-size: 13px;
+  color: var(--aresta-color-text);
+  border-top: 1px solid var(--aresta-color-border);
+}
+
+.aresta-analytics-table__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.aresta-analytics-table__item p:first-child {
+  margin: 0;
+  font-weight: 600;
+}
+
+.aresta-analytics-table__item p:last-child {
+  margin: 0;
+}
+
+.aresta-analytics-table__view {
+  text-align: right;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-analytics-sparkline--up { color: var(--aresta-color-success); }
+.aresta-analytics-sparkline--down { color: var(--aresta-color-danger); }
+.dark .aresta-analytics-sparkline--down { color: var(--aresta-danger-light); }
+
+.aresta-analytics-illustration-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.aresta-analytics-illustration-cta__text {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--aresta-color-text);
+}
+
+.aresta-analytics-illustration-cta__desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-analytics-illustration-cta__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--aresta-color-primary) 15%, transparent);
+  color: var(--aresta-color-primary);
+}
+
+.aresta-analytics-illustration-cta__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.aresta-analytics-gantt__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.aresta-analytics-gantt__label {
+  flex-shrink: 0;
+  width: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--aresta-color-text);
+}
+
+.aresta-analytics-gantt__track {
+  position: relative;
+  flex: 1;
+  height: 28px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--aresta-color-text) 6%, transparent);
+}
+
+.aresta-analytics-gantt__bar {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.aresta-analytics-gantt__bar em {
+  margin-left: auto;
+  font-style: normal;
+  opacity: 0.85;
+}
+
+.aresta-analytics-gantt__ruler {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-left: 112px;
+  font-size: 10px;
+  color: var(--aresta-color-text-muted);
+}
+
+@media (max-width: 900px) {
+  .aresta-analytics-row--top,
+  .aresta-analytics-row--split,
+  .aresta-analytics-row--wide-split,
+  .aresta-analytics-quad {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Estados vazios e erro */
+.aresta-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--aresta-space-sm);
+  max-width: 400px;
+  margin: var(--aresta-space-lg) auto;
+  padding: var(--aresta-space-2xl) var(--aresta-space-lg);
+  border: 1px dashed var(--aresta-color-border);
+  border-radius: var(--aresta-radius-lg);
+}
+
+.aresta-empty-state__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--aresta-space-sm);
+  border-radius: var(--aresta-radius-lg);
+  background: color-mix(in srgb, var(--aresta-color-text) 6%, transparent);
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-empty-state__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--aresta-color-text);
+}
+
+.aresta-empty-state__text {
+  margin: 0 0 var(--aresta-space-sm);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-error-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--aresta-space-sm);
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 80px var(--aresta-space-lg);
+}
+
+/* Código em mono: é um identificador de sistema, não texto de leitura. O "//" ecoa a
+   grafia do manual da marca (ARESTA // SPEC_MANUAL). */
+.aresta-error-page__code {
+  margin: 0;
+  font-family: var(--aresta-font-mono);
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--aresta-color-primary);
+}
+
+.aresta-error-page__code::before {
+  content: '// ';
+  color: var(--aresta-color-text-muted);
+}
+
+.aresta-error-page__title {
+  margin: var(--aresta-space-sm) 0 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--aresta-color-text);
+}
+
+.aresta-error-page__text {
+  margin: 0 0 var(--aresta-space-sm);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--aresta-color-text-muted);
+}
+
+/* Prévia (shell de navegação do index.html) */
+/* Este bloco existe só no index.html: é o mecanismo de abas que alterna entre os demos dos
+   outros 16 componentes dentro de uma única página. Não é, em si, um componente reutilizável
+   do design system. */
+.aresta-preview-app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sem isso, o display:flex acima vence o "display:none" padrão do atributo [hidden]
+   (regra de autor sempre bate regra do navegador, mesmo com especificidade igual) — o
+   conteúdo do app ficava visível/rolável atrás da tela de login. */
+.aresta-preview-app-wrapper[hidden] {
+  display: none;
+}
+
+/* Empurra o rodapé pra base da tela quando o conteúdo não gera rolagem, e deixa ele no
+   final do documento (precisando rolar até lá) quando o conteúdo é mais alto que a tela. */
+.aresta-preview-content {
+  flex: 1;
+}
+
+.aresta-preview-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 10px 16px;
+  background: var(--aresta-color-surface);
+  border-bottom: 1px solid var(--aresta-color-border);
+  position: sticky;
+  top: 62px;
+  z-index: 20;
+}
+
+.aresta-preview-tabs__item {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: var(--aresta-color-text-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.aresta-preview-tabs__item:hover {
+  color: var(--aresta-color-text);
+  background: var(--aresta-color-bg-muted);
+}
+
+.aresta-preview-tabs__item.is-active {
+  color: var(--aresta-white);
+  background: var(--aresta-color-primary);
+}
+
+.aresta-preview-tabs--categories {
+  top: 62px;
+  z-index: 22;
+}
+
+.aresta-preview-tabs--categories .aresta-preview-tabs__item {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.aresta-preview-subtabs {
+  position: sticky;
+  top: 115px;
+  z-index: 21;
+  padding: 8px 16px;
+  background: var(--aresta-color-bg);
+  border-bottom: 1px solid var(--aresta-color-border);
+}
+
+.aresta-preview-subtabs__group {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.aresta-preview-subtabs__group[hidden] {
+  display: none;
+}
+
+.aresta-preview-subtabs .aresta-preview-tabs__item.is-active {
+  color: var(--aresta-color-primary);
+  background: color-mix(in srgb, var(--aresta-color-primary) 12%, transparent);
+}
+
+.aresta-preview-panel[hidden] {
+  display: none;
+}
+
+/* Botão flutuante — só existe na tela de login (fake) desta prévia, pra comparar as duas
+   versões (básico/split-screen) direto no ponto de entrada, sem precisar "entrar" no app
+   e ir pela aba Login. Não é parte do login.html/login-split.html de verdade. */
+.aresta-preview-login-toggle {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 60;
+  border-radius: var(--aresta-radius);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 18px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.aresta-preview-login-toggle:hover {
+  background: rgba(255, 255, 255, 0.16);
+}

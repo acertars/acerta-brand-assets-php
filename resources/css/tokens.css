@@ -1,0 +1,263 @@
+/*
+  Design tokens da Aresta — extraídos do manual de identidade visual oficial
+  (docs/brand/assets/brandbook.pdf, seção "03 // Matriz Cromática").
+
+  A Aresta é dark-native: o modo escuro (True Dark) é o modo padrão do sistema,
+  e o modo claro (Light System) é o alternativo — o oposto da maioria dos kits.
+
+  Este arquivo é a fonte única de verdade. Cada stack tem sua própria cópia
+  (veja docs/brand/README.md) porque não há como referenciar docs/ direto de
+  dentro do projeto gerado. Se o manual mudar, atualize aqui E nas cópias.
+
+  Reformulado pelo RFC docs/specs/rfc/2026-07-25-reformulacao-visual-componentes.md:
+  raios escalonados (12/16/20px), sombras em duas camadas, escala de espaçamento
+  (--aresta-space-*), foco suave, botões retangulares e derivadas calibradas por
+  tema pra contraste WCAG AA — as 4 cores por modo do manual não mudaram.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  /* Modo nativo (Dark System) */
+  --aresta-true-dark: #0D0D0D;   /* fundo geral */
+  --aresta-surface-ui: #1A1A1A;  /* módulos / cards */
+  --aresta-white: #FFFFFF;       /* wordmark / títulos */
+  --aresta-green: #00FF66;       /* Matrix Green — símbolo / ação */
+
+  /* Modo alternativo (Light System) */
+  --aresta-light: #FAFAFA;         /* Pure Light — fundo opcional */
+  --aresta-surface-light: #EEEEEE; /* cards claros */
+  --aresta-ink: #0D0D0D;           /* Ink Black — texto no claro */
+  --aresta-green-deep: #00AA44;    /* Deep Green — sotaque contraste */
+
+  /* Semânticas de estado — NÃO vêm do manual (que só define a matriz acima).
+     São derivadas pro kit ter erro/aviso acessíveis nos dois temas. */
+  --aresta-danger: #D92D20;
+  --aresta-danger-light: #F97066;
+  --aresta-amber: #CA8A04;
+  --aresta-amber-light: #FACC15;
+
+  /* Neutros de apoio (derivados) — pra séries secundárias de gráfico e barras
+     decorativas: o manual rejeita paleta multi-colorida, então o que não é
+     verde de ação vira neutro. Calibrado por tema pra passar AA quando usado
+     como texto (badge "info", iniciais de avatar): #9E9E9E no escuro (5.07:1),
+     #666666 no claro (4.69:1) — o antigo #8A8A8A falhava nos dois. */
+  --aresta-gray: #9E9E9E;
+  --aresta-gray-light: #CFCFCF;
+
+  /* Semânticas — modo escuro (padrão nativo da Aresta) */
+  --aresta-color-primary: var(--aresta-green);
+  --aresta-color-primary-contrast: var(--aresta-true-dark);
+  --aresta-color-text: var(--aresta-white);
+  --aresta-color-text-muted: rgba(255, 255, 255, 0.55);
+  --aresta-color-bg: var(--aresta-true-dark);
+  --aresta-color-bg-muted: var(--aresta-surface-ui);
+  --aresta-color-surface: var(--aresta-surface-ui);
+  --aresta-color-border: rgba(255, 255, 255, 0.12);
+  --aresta-color-success: var(--aresta-green);
+  --aresta-color-danger: var(--aresta-danger-light);
+  --aresta-color-warning: var(--aresta-amber-light);
+
+  --aresta-font-family: 'Inter', system-ui, sans-serif;
+  /* Space Grotesk é exclusiva do wordmark do logo (manual, seção 05) —
+     não use em texto de interface. */
+  --aresta-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --aresta-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* Escala de raios — antes só havia 10/16; a proposta arredonda mais os
+     contêineres grandes (cards) e mantém os controles um degrau abaixo. */
+  --aresta-radius: 12px;      /* controles: botões, inputs, badges */
+  --aresta-radius-lg: 16px;   /* cards e módulos */
+  --aresta-radius-xl: 20px;   /* cards de destaque (login, modais) */
+
+  /* Sombra em duas camadas: uma de contato (curta) + uma ambiente (difusa).
+     Mais suave que a única de antes — a profundidade vem de borda + sombra. */
+  --aresta-shadow: 0 1px 2px rgba(0, 0, 0, 0.30), 0 6px 20px rgba(0, 0, 0, 0.22);
+  --aresta-shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.30), 0 20px 48px rgba(0, 0, 0, 0.34);
+
+  /* Escala de espaçamento — pra unificar o "respiro" entre os 17 componentes
+     (hoje cada um usa valores soltos: 6, 8, 12, 28, 32...). */
+  --aresta-space-xs: 4px;
+  --aresta-space-sm: 8px;
+  --aresta-space-md: 16px;
+  --aresta-space-lg: 24px;
+  --aresta-space-xl: 32px;
+  --aresta-space-2xl: 48px;
+}
+
+/* Modo claro (alternativo) — ativado REMOVENDO a classe .dark do <html>
+   (ver docs/brand/components/navbar.html pro script que detecta/alterna isso).
+   Mesmas variáveis semânticas, valores do Light System. No claro, o verde de
+   ação é o Deep Green — o Matrix Green puro não tem contraste sobre branco. */
+:root:not(.dark) {
+  --aresta-color-primary: var(--aresta-green-deep);
+  /* Ink Black sobre Deep Green (6.32:1) — o branco anterior fazia 3.07:1 e falhava AA
+     em botão/aba/chip. Também espelha o modo escuro (texto escuro sobre o verde). */
+  --aresta-color-primary-contrast: var(--aresta-ink);
+  --aresta-color-text: var(--aresta-ink);
+  /* 0.62 (5.49:1) — 0.55 fazia 4.29:1 sobre branco e falhava AA por pouco. */
+  --aresta-color-text-muted: rgba(13, 13, 13, 0.62);
+  --aresta-color-bg: var(--aresta-light);
+  --aresta-color-bg-muted: var(--aresta-surface-light);
+  --aresta-color-surface: var(--aresta-white);
+  --aresta-color-border: rgba(13, 13, 13, 0.12);
+  /* Tons de TEXTO de estado no claro, mais escuros que os tokens crus (que seguem valendo
+     pra fundos/bordas): Deep Green puro fazia 2.60:1 como texto de badge, #D92D20 fazia
+     3.85:1 e #CA8A04 fazia 2.46:1. Os valores abaixo passam de 4.5:1 sobre as tintas. */
+  --aresta-color-success: #00702E;
+  --aresta-color-danger: #B42318;
+  --aresta-color-warning: #854D0E;
+  --aresta-gray: #666666;
+  --aresta-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 20px rgba(0, 0, 0, 0.06);
+  --aresta-shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.05), 0 20px 48px rgba(0, 0, 0, 0.10);
+}
+
+html {
+  background: var(--aresta-color-bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--aresta-font-family);
+  line-height: 1.5;
+  color: var(--aresta-color-text);
+  background: var(--aresta-color-bg);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* ── Barra de rolagem ──
+   Usa as mesmas variáveis semânticas de cor (troca sozinha entre claro/escuro via .dark),
+   em vez da barra padrão do navegador — Firefox (scrollbar-color) e Chrome/Edge/Safari
+   (::-webkit-scrollbar) precisam de sintaxes diferentes, por isso as duas abaixo. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--aresta-color-border) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--aresta-color-border);
+  border-radius: 999px;
+  border: 2px solid var(--aresta-color-bg);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--aresta-color-text-muted);
+  background-clip: padding-box;
+}
+
+/* ── Formulários ── */
+
+.aresta-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--aresta-color-text);
+  margin-bottom: 6px;
+}
+
+.aresta-input {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid var(--aresta-color-border);
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--aresta-color-text);
+  background: var(--aresta-color-surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Anel de foco suave (halo translúcido) em vez da borda dura de 1px de antes —
+   mais visível pra quem navega por teclado, sem "pular" o layout. */
+.aresta-input:focus {
+  outline: none;
+  border-color: var(--aresta-color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--aresta-color-primary) 25%, transparent);
+}
+
+.aresta-error-text {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--aresta-color-danger);
+}
+
+.aresta-error-block {
+  margin-bottom: var(--aresta-space-md);
+  border-radius: var(--aresta-radius);
+  border: 1px solid rgba(217, 45, 32, 0.35);
+  background: rgba(217, 45, 32, 0.12);
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--aresta-color-danger);
+}
+
+/* ── Botões ── */
+
+.aresta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  /* Retangular arredondado em vez de pílula: acompanha o raio dos cards e
+     lembra menos "botão de site institucional", mais ferramenta de trabalho. */
+  border-radius: var(--aresta-radius);
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Branco no escuro / preto no claro — contraste sempre invertido em relação ao fundo */
+.aresta-btn-primary {
+  background: var(--aresta-color-text);
+  color: var(--aresta-color-bg);
+}
+
+.aresta-btn-primary:hover {
+  opacity: 0.9;
+}
+
+/* Verde de ação da marca: Matrix Green no escuro (texto escuro por cima),
+   Deep Green no claro (texto branco por cima) — via --aresta-color-primary-contrast. */
+.aresta-btn-accent {
+  background: var(--aresta-color-primary);
+  color: var(--aresta-color-primary-contrast);
+}
+
+.aresta-btn-accent:hover {
+  opacity: 0.9;
+}
+
+.aresta-btn-text {
+  background: transparent;
+  color: var(--aresta-color-text-muted);
+  padding: 10px 4px;
+}
+
+.aresta-btn-text:hover {
+  color: var(--aresta-color-text);
+}
+
+/* ── Código / metadados ── */
+
+code, kbd, pre, samp {
+  font-family: var(--aresta-font-mono);
+}

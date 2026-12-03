@@ -1,0 +1,22 @@
+{
+    "name": "aresta/brand-assets",
+    "description": "Logo, tokens de cor e CSS de componentes compartilhados do Aresta Starter Kit, para uso com vendor:publish do Laravel.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "illuminate/support": "^10.0|^11.0|^12.0|^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Aresta\\BrandAssets\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Aresta\\BrandAssets\\BrandAssetsServiceProvider"
+            ]
+        }
+    }
+}
